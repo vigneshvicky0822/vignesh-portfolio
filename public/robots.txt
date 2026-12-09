@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vigneshvicky.pages.dev/sitemap.xml
