@@ -1,7 +1,5 @@
 "use client";
-
 import { motion, useReducedMotion } from "motion/react";
-
 import {
   ArrowUpRight,
   Award,
@@ -10,19 +8,17 @@ import {
   Sparkles,
   BarChart3,
 } from "lucide-react";
-
 import {
   SiPython,
   SiMysql,
+  SiHuggingface,
 } from "react-icons/si";
 import type { ComponentType } from "react";
-
 type CertificateIcon = ComponentType<{
   size?: number;
   color?: string;
   className?: string;
 }>;
-
 type Certificate = {
   number: string;
   title: string;
@@ -33,7 +29,6 @@ type Certificate = {
   Icon?: CertificateIcon;
   description: string;
 };
-
 const certificates: Certificate[] = [
   {
     number: "01",
@@ -78,8 +73,17 @@ const certificates: Certificate[] = [
     description:
       "Data visualization, dashboard creation, and business intelligence using Power BI.",
   },
+  {
+    number: "05",
+    title: "Fundamentals of Agents",
+    issuer: "Hugging Face · December 2026",
+    category: "Artificial Intelligence",
+    url: "https://us.aws.cdn.hf.co/xet-bridge-us/67a47037749ea2c4b9fafd4b/f92e1c9ed2f38a063931122d65f3901e26e5a8f070c15e6386a6753c6379ca37?response-content-type=image%2Fpng&response-content-disposition=inline%3B+filename*%3DUTF-8%27%272026-12-05.png%3B+filename%3D%222026-12-05.png%22%3B&X-Xet-Cas-Uid=6a1eea356473826fbb7cd5a7&xip=aaKz8NWfXso&user_id=6a1eea356473826fbb7cd5a7&Expires=1796832071&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjdhNDcwMzc3NDllYTJjNGI5ZmFmZDRiL2Y5MmUxYzllZDJmMzhhMDYzOTMxMTIyZDY1ZjM5MDFlMjZlNWE4ZjA3MGMxNWU2Mzg2YTY3NTNjNjM3OWNhMzdcXD9yZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1pbmxpbmUlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyNzIwMjYtMTItMDUucG5nJTNCK2ZpbGVuYW1lJTNEJTIyMjAyNi0xMi0wNS5wbmclMjIlM0ImWC1YZXQtQ2FzLVVpZD02YTFlZWEzNTY0NzM4MjZmYmI3Y2Q1YTcmeGlwPWFhS3o4TldmWHNvJnVzZXJfaWQ9NmExZWVhMzU2NDczODI2ZmJiN2NkNWE3IiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY4MzIwNzF9fX1dfQ__&Signature=MEUCIQD8DK3lil3kuaVNig57afFIt6OuTqqoJtG5TbGXgI4jWwIgKKHmitIjwn3-7cU2lN336o3oJmeYIos7Ym6x9lz0oqQ_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256",
+    accent: "#4de5f5",
+    Icon: SiHuggingface,
+    description: "Unit 1: Foundations of Agents — AI agents, LLMs, tools and the Thought–Action–Observation cycle.",
+  },
 ];
-
 function CertificateCard({
   certificate,
   index,
@@ -89,7 +93,6 @@ function CertificateCard({
 }) {
   const reduceMotion = useReducedMotion();
   const Icon = certificate.Icon;
-
   return (
     <motion.article
       initial={
@@ -109,7 +112,6 @@ function CertificateCard({
           background: `linear-gradient(90deg,transparent,${certificate.accent},transparent)`,
         }}
       />
-
       <div className="relative flex min-h-[185px] items-center justify-center overflow-hidden border-b border-[#b28b52]/25 bg-[#211710]">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.08]"
@@ -119,7 +121,6 @@ function CertificateCard({
             backgroundSize: "28px 28px",
           }}
         />
-
         <span
           className="absolute right-5 top-4 text-5xl font-black text-[#e7ae4c]/10"
           style={{
@@ -128,7 +129,6 @@ function CertificateCard({
         >
           {certificate.number}
         </span>
-
         <div
           className="relative flex h-24 w-24 items-center justify-center rounded-full border-2 bg-[#18110e]"
           style={{
@@ -140,7 +140,9 @@ function CertificateCard({
             <Icon
               size={43}
               color={
-                certificate.title.includes("Python")
+                certificate.number === "05"
+                  ? "#FFD21E"
+                  : certificate.title.includes("Python")
                   ? "#3776AB"
                   : certificate.title.includes("Power BI")
                     ? "#F2C811"
@@ -154,13 +156,11 @@ function CertificateCard({
             />
           )}
         </div>
-
         <div className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-[#4de5f5]" />
         <div className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-[#e7ae4c]" />
         <div className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-[#e7ae4c]" />
         <div className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-[#4de5f5]" />
       </div>
-
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="flex items-center justify-between gap-3">
           <span
@@ -170,12 +170,10 @@ function CertificateCard({
             <BadgeCheck size={15} />
             {certificate.category}
           </span>
-
           <span className="text-[10px] text-[#a99376]">
             CERT. {certificate.number}
           </span>
         </div>
-
         <h3
           className="mt-5 text-[28px] font-black uppercase leading-tight text-[#f5e8cc] sm:text-[32px]"
           style={{
@@ -184,15 +182,12 @@ function CertificateCard({
         >
           {certificate.title}
         </h3>
-
         <p className="mt-3 text-xs font-bold text-[#e7ae4c]">
           {certificate.issuer}
         </p>
-
         <p className="mt-4 flex-1 text-[12px] leading-7 text-[#c5b39a]">
           {certificate.description}
         </p>
-
         <a
           href={certificate.url}
           target="_blank"
@@ -203,7 +198,6 @@ function CertificateCard({
             <ExternalLink size={16} />
             View Certificate
           </span>
-
           <span className="flex h-9 w-9 items-center justify-center border border-[#e7ae4c]/50 text-[#e7ae4c] transition-all group-hover:bg-[#e7ae4c] group-hover:text-[#18110e]">
             <ArrowUpRight size={18} />
           </span>
@@ -212,10 +206,8 @@ function CertificateCard({
     </motion.article>
   );
 }
-
 export default function Certifications() {
   const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="certifications"
@@ -228,7 +220,6 @@ export default function Certifications() {
             "radial-gradient(ellipse at 10% 20%,rgba(177,73,34,.12),transparent 45%),radial-gradient(ellipse at 90% 75%,rgba(231,174,76,.08),transparent 45%)",
         }}
       />
-
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
@@ -237,7 +228,6 @@ export default function Certifications() {
           backgroundSize: "48px 48px",
         }}
       />
-
       <div
         className="pointer-events-none absolute -right-10 top-10 select-none text-[200px] font-black leading-none text-[#e7ae4c]/[0.025] sm:text-[320px]"
         style={{
@@ -246,7 +236,6 @@ export default function Certifications() {
       >
         06
       </div>
-
       <div className="relative z-10 mx-auto max-w-7xl">
         <motion.div
           initial={
@@ -262,14 +251,12 @@ export default function Certifications() {
               Chapter 06 — Certifications
             </span>
           </div>
-
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-9 bg-[#a43b2a]" />
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#c45135]">
               Learning & Achievements
             </span>
           </div>
-
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2
               className="text-[52px] font-black uppercase leading-[0.95] tracking-tight sm:text-[78px] lg:text-[100px]"
@@ -282,23 +269,20 @@ export default function Certifications() {
                 CREDENTIALS.
               </span>
             </h2>
-
             <div className="flex items-center gap-3 border border-[#b28b52]/40 bg-[#211710] px-5 py-3">
               <Award size={18} className="text-[#4de5f5]" />
               <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#d8c5a4]">
-                04 Certifications
+                {String(certificates.length).padStart(2, "0")} Certifications
               </span>
             </div>
           </div>
-
           <p className="mt-7 max-w-3xl text-[14px] leading-8 text-[#c5b39a]">
             Continuous learning is part of my journey.
             These certifications reflect my interest in
-            programming, databases, IoT, and data visualization.
+            programming, databases, IoT, data visualization, and AI agents.
           </p>
         </motion.div>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {certificates.map((certificate, index) => (
             <CertificateCard
               key={certificate.number}
@@ -307,14 +291,12 @@ export default function Certifications() {
             />
           ))}
         </div>
-
         <div className="mt-20 flex flex-col items-center gap-4 text-center">
           <div className="flex items-center gap-4">
             <span className="h-px w-12 bg-[#b28b52]/60" />
             <Award size={19} className="text-[#4de5f5]" />
             <span className="h-px w-12 bg-[#b28b52]/60" />
           </div>
-
           <p
             className="text-2xl font-black uppercase tracking-[0.1em] text-[#e7ae4c]"
             style={{
@@ -325,7 +307,6 @@ export default function Certifications() {
           </p>
         </div>
       </div>
-
       <div className="pointer-events-none absolute bottom-0 left-0 w-full">
         <div className="h-12 border-b border-[#a43b2a]/70" />
         <div className="relative h-5 border-y border-[#a43b2a] bg-[#211710]">

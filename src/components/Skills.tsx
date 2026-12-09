@@ -1,9 +1,6 @@
-
 "use client";
-
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentType } from "react";
-
 import {
   ArrowUpRight,
   BrainCircuit,
@@ -25,7 +22,6 @@ import {
   Target,
   Search,
 } from "lucide-react";
-
 import {
   SiPython,
   SiScikitlearn,
@@ -37,11 +33,9 @@ import {
   SiGit,
   SiRstudioide,
 } from "react-icons/si";
-
 // ============================================
 // TYPES
 // ============================================
-
 type Skill = {
   name: string;
   color: string;
@@ -51,7 +45,6 @@ type Skill = {
     className?: string;
   }>;
 };
-
 type SkillGroup = {
   number: string;
   title: string;
@@ -61,11 +54,9 @@ type SkillGroup = {
   glow: string;
   skills: Skill[];
 };
-
 // ============================================
 // SKILL CATEGORIES
 // ============================================
-
 const skillGroups: SkillGroup[] = [
   {
     number: "01",
@@ -227,12 +218,26 @@ const skillGroups: SkillGroup[] = [
       },
     ],
   },
+  {
+    number: "07",
+    title: "AI Agents & LLMs",
+    subtitle: "AGENTIC AI FUNDAMENTALS",
+    Icon: BrainCircuit,
+    accent: "#4de5f5",
+    glow: "rgba(77,229,245,0.16)",
+    skills: [
+      { name: "AI Agents", Icon: BrainCircuit, color: "#4de5f5" },
+      { name: "LLM Fundamentals", Icon: Network, color: "#A78BFA" },
+      { name: "Prompt Engineering", Icon: Terminal, color: "#72E5A4" },
+      { name: "Tool Calling", Icon: Wrench, color: "#F2C36B" },
+      { name: "Agent Workflows", Icon: Workflow, color: "#4de5f5" },
+      { name: "Hugging Face", Icon: SiHuggingface, color: "#FFD21E" },
+    ],
+  },
 ];
-
 // ============================================
 // NEURAL NETWORK DECORATION
 // ============================================
-
 function NeuralDecoration() {
   const nodes = [
     [20, 60],
@@ -242,7 +247,6 @@ function NeuralDecoration() {
     [180, 18],
     [195, 90],
   ];
-
   return (
     <svg
       viewBox="0 0 220 120"
@@ -260,7 +264,6 @@ function NeuralDecoration() {
         <path d="M70 22 80 100 180 18 195 90" />
         <path d="M125 48 195 90" />
       </g>
-
       {nodes.map(([cx, cy], index) => (
         <circle
           key={index}
@@ -277,16 +280,17 @@ function NeuralDecoration() {
     </svg>
   );
 }
-
 // ============================================
 // TECHNICAL CARD DECORATIONS
 // ============================================
-
 function CardDecoration({
   number,
 }: {
   number: string;
 }) {
+  if (number === "07") {
+    return <div className="h-20 w-36 opacity-70"><NeuralDecoration /></div>;
+  }
   if (number === "01") {
     return (
       <div className="flex items-center gap-2 opacity-70">
@@ -295,7 +299,6 @@ function CardDecoration({
       </div>
     );
   }
-
   if (number === "02") {
     return (
       <div className="flex items-end gap-1 opacity-65">
@@ -311,7 +314,6 @@ function CardDecoration({
       </div>
     );
   }
-
   if (number === "03") {
     return (
       <div className="h-20 w-36 opacity-70">
@@ -319,7 +321,6 @@ function CardDecoration({
       </div>
     );
   }
-
   if (number === "04") {
     return (
       <ScanEye
@@ -329,7 +330,6 @@ function CardDecoration({
       />
     );
   }
-
   if (number === "05") {
     return (
       <div className="flex items-end gap-1 opacity-70">
@@ -345,7 +345,6 @@ function CardDecoration({
       </div>
     );
   }
-
   return (
     <div className="flex items-center gap-3 opacity-65">
       <Cpu size={38} strokeWidth={1} />
@@ -353,14 +352,11 @@ function CardDecoration({
     </div>
   );
 }
-
 // ============================================
 // MAIN SKILLS COMPONENT
 // ============================================
-
 export default function Skills() {
   const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="skills"
@@ -390,7 +386,6 @@ export default function Skills() {
           `,
         }}
       />
-
       {/* SUBTLE GOLD GRID */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.045]"
@@ -409,7 +404,6 @@ export default function Skills() {
           backgroundSize: "48px 48px",
         }}
       />
-
       {/* VINTAGE SCANLINES */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.035]"
@@ -418,7 +412,6 @@ export default function Skills() {
             "repeating-linear-gradient(0deg, #f5e8cc 0px, #f5e8cc 1px, transparent 1px, transparent 5px)",
         }}
       />
-
       {/* BACKGROUND CHAPTER NUMBER */}
       <div
         className="pointer-events-none absolute -right-8 top-8 select-none text-[180px] font-black leading-none text-[#e7ae4c]/[0.035] sm:text-[320px]"
@@ -429,7 +422,6 @@ export default function Skills() {
       >
         03
       </div>
-
       {/* MAIN CONTENT */}
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* CHAPTER LABEL */}
@@ -445,12 +437,10 @@ export default function Skills() {
           className="mb-5 flex items-center gap-3"
         >
           <span className="h-px w-10 bg-[#c45135]" />
-
           <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#e7ae4c]">
             Chapter 03 — The Arsenal
           </span>
         </motion.div>
-
         {/* MAIN HEADING */}
         <motion.div
           initial={
@@ -474,7 +464,6 @@ export default function Skills() {
               EXPERTISE.
             </span>
           </h2>
-
           <p
             className="mt-5 max-w-2xl text-[18px] leading-9 tracking-[0.02em] text-[#bda88b]"
             style={{
@@ -487,12 +476,10 @@ export default function Skills() {
             and build practical solutions.
           </p>
         </motion.div>
-
-        {/* SIX SKILL CARDS */}
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        {/* SKILL CARDS */}
+        <div className="mt-14 grid gap-5 md:grid-cols-4">
           {skillGroups.map((group, index) => {
             const Icon = group.Icon;
-
             return (
               <motion.div
                 key={group.number}
@@ -513,7 +500,7 @@ export default function Skills() {
                   duration: 0.55,
                   delay: index * 0.07,
                 }}
-                className="group relative flex min-h-[255px] flex-col overflow-hidden border border-[#b28b52]/45 bg-[#18110e] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#e7ae4c]/70 sm:p-7"
+                className={`group relative flex min-h-[255px] flex-col overflow-hidden border border-[#b28b52]/45 bg-[#18110e] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#e7ae4c]/70 sm:p-7 md:col-span-2 ${skillGroups.length % 2 === 1 && index === skillGroups.length - 1 ? "md:col-start-2" : ""}`}
                 style={{
                   boxShadow: `
                     inset 0 0 35px ${group.glow},
@@ -535,7 +522,6 @@ export default function Skills() {
                       `0 0 15px ${group.accent}`,
                   }}
                 />
-
                 {/* DECORATIVE CORNERS */}
                 <div
                   className="pointer-events-none absolute left-2 top-2 h-5 w-5 border-l border-t"
@@ -543,28 +529,24 @@ export default function Skills() {
                     borderColor: group.accent,
                   }}
                 />
-
                 <div
                   className="pointer-events-none absolute right-2 top-2 h-5 w-5 border-r border-t"
                   style={{
                     borderColor: group.accent,
                   }}
                 />
-
                 <div
                   className="pointer-events-none absolute bottom-2 left-2 h-5 w-5 border-b border-l"
                   style={{
                     borderColor: group.accent,
                   }}
                 />
-
                 <div
                   className="pointer-events-none absolute bottom-2 right-2 h-5 w-5 border-b border-r"
                   style={{
                     borderColor: group.accent,
                   }}
                 />
-
                 {/* TECHNICAL BACKGROUND DECORATION */}
                 <div
                   className="pointer-events-none absolute right-7 top-20 opacity-30"
@@ -576,7 +558,6 @@ export default function Skills() {
                     number={group.number}
                   />
                 </div>
-
                 {/* CARD HEADER */}
                 <div className="relative z-10 flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -596,18 +577,15 @@ export default function Skills() {
                         strokeWidth={1.7}
                       />
                     </div>
-
                     <div className="min-w-0">
                       <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.18em] text-[#bda88b]">
                         {group.subtitle}
                       </p>
-
                       <h3 className="text-lg font-bold leading-snug text-[#f5e8cc] sm:text-xl">
                         {group.title}
                       </h3>
                     </div>
                   </div>
-
                   {/* CATEGORY NUMBER */}
                   <span
                     className="shrink-0 text-4xl font-black"
@@ -623,12 +601,10 @@ export default function Skills() {
                     {group.number}
                   </span>
                 </div>
-
                 {/* COLORFUL TECHNOLOGY BADGES */}
                 <div className="relative z-10 mt-9 flex flex-wrap gap-2.5">
                   {group.skills.map((skill) => {
                     const SkillIcon = skill.Icon;
-
                     return (
                       <div
                         key={skill.name}
@@ -639,7 +615,6 @@ export default function Skills() {
                           color={skill.color}
                           className="shrink-0"
                         />
-
                         <span>
                           {skill.name}
                         </span>
@@ -647,7 +622,6 @@ export default function Skills() {
                     );
                   })}
                 </div>
-
                 {/* CARD FOOTER */}
                 <div className="relative z-10 mt-auto flex items-center justify-between border-t border-[#b28b52]/30 pt-4">
                   <span
@@ -659,7 +633,6 @@ export default function Skills() {
                   >
                     Skill Set // {group.number}
                   </span>
-
                   <ArrowUpRight
                     size={18}
                     style={{
@@ -672,7 +645,6 @@ export default function Skills() {
             );
           })}
         </div>
-
         {/* BOTTOM MOTTO */}
         <motion.div
           initial={
@@ -692,29 +664,23 @@ export default function Skills() {
             size={18}
             className="text-[#e7ae4c]"
           />
-
           <span className="text-center text-xs font-bold uppercase tracking-[0.2em] text-[#bda88b]">
             Learn. Experiment. Build. Repeat.
           </span>
-
           <Sparkles
             size={18}
             className="text-[#e7ae4c]"
           />
         </motion.div>
-
         {/* CHAPTER ENDING */}
         <div className="mt-20 flex items-center gap-4">
           <div className="h-px flex-1 bg-[#b28b52]/30" />
-
           <span className="text-center text-xs font-bold uppercase tracking-[0.3em] text-[#a99376]">
             The Journey Continues
           </span>
-
           <div className="h-px flex-1 bg-[#b28b52]/30" />
         </div>
       </div>
-
       {/* CINEMATIC FILMSTRIP DIVIDER */}
       <div className="pointer-events-none absolute bottom-0 left-0 w-full">
         {/* TOP VINTAGE LINES */}
@@ -725,7 +691,6 @@ export default function Skills() {
               "repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(231,174,76,0.07) 4px, transparent 5px)",
           }}
         />
-
         {/* GOLD FILM PERFORATIONS */}
         <div className="relative h-5 border-y border-[#a43b2a] bg-[#211710]">
           <div
@@ -737,7 +702,6 @@ export default function Skills() {
             }}
           />
         </div>
-
         {/* BOTTOM VINTAGE LINES */}
         <div
           className="h-10 border-t border-[#a43b2a]/70"
