@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 // =====================================
@@ -27,7 +28,7 @@ const siteTitle =
   "Vignesh S | Data Science, AI & Data Analytics Portfolio";
 
 const siteDescription =
-  "Explore the professional portfolio of Vignesh S, featuring Data Science, Artificial Intelligence, Machine Learning, Deep Learning, Data Analytics, projects, internship experience, skills and certifications.";
+  "Explore Vignesh S's portfolio in Data Science, AI, Machine Learning and Data Analytics. Discover projects, technical skills, experience and certifications.";
 
 // =====================================
 // SEO METADATA
@@ -60,6 +61,9 @@ export const metadata: Metadata = {
     "SQL",
     "Power BI",
     "Data Science Portfolio",
+    "AI Agents",
+    "Large Language Models",
+    "Hugging Face",
   ],
 
   authors: [
@@ -148,8 +152,7 @@ const structuredData = {
 
   image: `${siteUrl}/profile.png`,
 
-  description:
-  "Explore Vignesh S's portfolio in Data Science, AI, Machine Learning and Data Analytics. Discover projects, technical skills, experience and certifications.",
+  description: siteDescription,
 
   sameAs: [
     "https://github.com/vigneshvicky0822",
@@ -172,6 +175,12 @@ const structuredData = {
     "Pandas",
     "NumPy",
     "Power BI",
+    "AI Agents",
+    "LLM Fundamentals",
+    "Prompt Engineering",
+    "Tool Calling",
+    "Agent Workflows",
+    "Hugging Face",
   ],
 };
 
@@ -202,6 +211,16 @@ export default function RootLayout({
         />
 
         {children}
+
+        {/* Cloudflare Web Analytics */}
+
+        <Script
+          id="cloudflare-web-analytics"
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token":"8577596d52904a6b901bfdd3da75a1a2"}'
+          strategy="afterInteractive"
+        />
 
       </body>
     </html>
