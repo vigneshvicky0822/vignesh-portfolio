@@ -149,7 +149,7 @@ const structuredData = {
   image: `${siteUrl}/profile.png`,
 
   description:
-    "Vignesh S is focused on Data Science, Artificial Intelligence, Machine Learning and Data Analytics.",
+  "Explore Vignesh S's portfolio in Data Science, AI, Machine Learning and Data Analytics. Discover projects, technical skills, experience and certifications.",
 
   sameAs: [
     "https://github.com/vigneshvicky0822",
